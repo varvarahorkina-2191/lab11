@@ -1,7 +1,6 @@
 <?php
 date_default_timezone_set('Europe/Moscow');
 
-// Пустая строка означает, что пользователь ещё не выбирал тип вёрстки.
 $type = $_GET['html_type'] ?? '';
 if ($type !== 'TABLE' && $type !== 'DIV') {
     $type = '';
@@ -12,7 +11,6 @@ if (!in_array($content, ['2','3','4','5','6','7','8','9'], true)) {
     $content = '';
 }
 
-// В каждом меню сохраняем выбор из другого меню.
 $keepNumber = '';
 if ($content !== '') {
     $keepNumber = '&amp;content=' . $content;
@@ -30,7 +28,6 @@ if ($content !== '') {
     $title = 'Таблица умножения на ' . $content;
 }
 
-// В самих примерах ссылки передают только число, без html_type.
 function outNumAsLink($number) {
     if ($number <= 9) {
         return '<a href="?content=' . $number . '">' . $number . '</a>';
@@ -43,7 +40,6 @@ function exampleText($n, $i) {
         . ' = <strong>' . outNumAsLink($n * $i) . '</strong>';
 }
 
-// В таблице каждый пример находится в отдельной ячейке.
 function outTableForm($first, $last) {
     echo '<table><tbody>';
     for ($i = 2; $i <= 9; $i++) {
@@ -56,7 +52,6 @@ function outTableForm($first, $last) {
     echo '</tbody></table>';
 }
 
-// В блочной вёрстке для каждого числа создаём отдельную карточку.
 function outDivForm($first, $last) {
     echo '<div class="cards">';
     for ($n = $first; $n <= $last; $n++) {
